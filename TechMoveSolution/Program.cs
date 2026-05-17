@@ -1,7 +1,22 @@
+using Microsoft.EntityFrameworkCore;
+using TechMoveSolution.Data;
+using TechMoveSolution.Services;
+
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddHttpClient();
+
+builder.Services.AddScoped<CurrencyService>();
+builder.Services.AddScoped<FileService>();
 
 var app = builder.Build();
 
